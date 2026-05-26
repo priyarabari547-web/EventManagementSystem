@@ -1,0 +1,117 @@
+﻿/* ------------------ */
+/* Body Styles        */
+/* ------------------ */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #ffffff;
+    margin: 0;
+    padding: 0; /* Reset default padding */
+    /* Remove display: flex and fixed height to allow the header & sidebar to be fixed */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* ------------------ */
+/* Header Styles      */
+/* ------------------ */
+header {
+    /* Make the header sticky (fixed) at the top */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Adjust the height as desired; 70px to accommodate padding or text size */
+    height: 70px;
+    background: rgba(0, 60, 60, 0.9);
+    /* The following flex styles are fine if you want items horizontally aligned */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; 
+    box-sizing: border-box;
+    border-radius: 10px; /* Kept from your theme, though note it won't be fully visible on a fixed header */
+    z-index: 999; /* Ensures the header is above sidebar and main content */
+}
+
+/* Logout button inside the header */
+#logout-btn {
+    background: rgba(255, 200, 0, 1);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+    border-radius: 6px;
+}
+#logout-btn:hover {
+    background: #ffffff;
+}
+
+/* ------------------ */
+/* Sidebar Styles     */
+/* ------------------ */
+.sidebar {
+    /* Make the sidebar sticky (fixed) to the left */
+    position: fixed;
+    /* Push the sidebar below the 70px header */
+    top: 70px;
+    left: 0;
+    width: 250px;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(255, 255, 255, 0.1);
+    /* Fill the remaining vertical space under the header */
+    height: calc(100vh - 70px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 998; /* Just under the header */
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f8b400;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 20px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 18px;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+.sidebar ul li a:hover {
+    background: #f8b400;
+    color: #000;
+}
+
+/* ------------------ */
+/* Main Content Styles*/
+/* ------------------ */
+.main-content {
+    /* Push the main content to the right of the 250px sidebar */
+    margin-left: 250px;
+    /* Push content below the 70px header */
+    margin-top: 70px;
+    /* Ensure it fills the screen minus the header height */
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+    /* You can keep display: flex if needed for your content layout; 
+       but it's not required to make the sidebar/header sticky */
+    display: flex;
+    flex-direction: column;
+}

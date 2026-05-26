@@ -1,0 +1,40 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="admin.master.cs" Inherits="admin" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="admin.css">
+ 
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>EMS Admin</h2>
+        <ul>
+            <li><a href="admin.aspx">Dashboard</a></li>
+            <li><a href="manageuser.aspx">Manage Users</a></li>
+            <li><a href="manageevents.aspx">Manage Events</a></li>
+            <li><a href="managepackages.aspx">Manage Packages</a></li>
+            <li><a href="managebookings.aspx">Manage Bookings</a></li>
+            <li><a href="managepayments.aspx">Payments</a></li>
+            <li><a href="managefeedback.aspx">Feedback</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <header>
+            <div class="header-left">
+                <h2>Welcome, Admin</h2>
+            </div>
+            <div class="header-right">
+            <a href="logout.aspx" id="logout-btn">Logout</a>
+                   
+            </div>
+        </header>
+        <div class="dashboard-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </div>
+    
+</body>

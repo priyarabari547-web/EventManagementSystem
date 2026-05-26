@@ -1,0 +1,273 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="site.master.cs" Inherits="site" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <title>Event Management System</title>
+     
+        <style type="text/css">
+    body {
+            margin: 0;
+            padding:0;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            font-family: 'Poppins', sans-serif;
+            background: url("images/back.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+  
+    .header {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 20px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;  Sticks the header to the top of the page 
+        z-index: 1000;
+        padding: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .header h1 {
+        margin: 0;
+        font-size: 36px;
+        color: White;
+    }
+    .nav {
+        margin-top: 10px; /* Space at the top */
+        list-style-type: none; /* Remove bullets */
+        padding: 0; /* Remove default padding */
+        display: flex; 
+        justify-content: center; /* Center the menu items */
+    }
+    /* Ensure each menu item can position its dropdown absolutely */
+    .nav li {
+        position: relative; 
+        margin: 0 15px; /* Spacing between menu items */
+    }
+    .nav a {
+        color: #00BCD4;
+        text-decoration: none;
+        font-size: 18px;
+    }
+    .nav a:hover {
+        /*color: #FFC107;*/
+        color: #FFD700;
+    }
+    .main {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;   
+    }
+    /*footer design*/
+    .footer {
+    background: #111; /* Dark Background */
+    color: #f1f1f1;
+    padding: 40px 20px;
+    text-align: center;
+    width: 100%;
+    position: relative;
+    clear: both;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    width: 30%;
+    text-align: left;
+}
+
+.footer-section h3 {
+    color: #FFD700; /* Yellow Heading */
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.footer-section p,
+.footer-section ul {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin: 5px 0;
+}
+
+.footer-section ul li a {
+    color: #00BCD4;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #FFD700;
+}
+
+.social-icons i {
+    font-size: 24px;
+    color: #f9a825; /* Yellow theme */
+    margin-top: 10px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 14px;
+}
+
+.footer-bottom a {
+    color: #00BCD4;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    color: #FFD700;
+}
+
+    /* Dropdown Styles */
+    .dropdown-content {
+        /* Hidden by default */
+        display: none;
+        position: absolute;
+        
+        /* Center below the parent menu item */
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        
+        background: rgba(0, 0, 0, 0.8);
+        padding: 10px;
+        border-radius: 4px;
+        min-width: 140px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        
+        /* Fade-in transition */
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 999; /* Keep on top */
+    }
+
+    /* Each dropdown link */
+    .dropdown-content li {
+        margin: 5px 0;
+    }
+    .dropdown-content a {
+        display: block;
+        color: #00BCD4;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 4px 0;
+    }
+    .dropdown-content a:hover {
+        color: #FFC107;
+    }
+
+    /* Show dropdown on hover with fade-in */
+    li:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+
+</head>
+<body>
+
+<div class="header">
+
+            <h1>Event Management System</h1>
+                <!-- Guest Menu -->
+        
+        <ul id="loggedOutMenu" class="nav" runat="server">
+            <li><a href="start.aspx">Home</a></li>
+            <li><a href="about.aspx">About Us</a></li>
+            <li><a href="services.aspx">Services</a></li>
+            <li><a href="packages.aspx">Packages</a></li>
+            <li><a href="userlogin.aspx">Login</a></li>
+        </ul>
+
+        <!-- Logged-In Menu -->
+        
+         <ul id="loggedInMenu" class="nav" runat="server" style="display:none;">
+            <li><a href="start.aspx">Home</a></li>
+            <li><a href="Services.aspx">Services</a></li>
+            <li><a href="packages.aspx">Packages</a></li>
+            <li><a href="mybookings.aspx">MyBookings</a></li>
+            <li><a href="userprofile.aspx">Profile</a>
+            <li><a href="logout.aspx">Logout</a></li>
+        </ul>
+          
+     
+</div>
+<div class="main">
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+</div>
+        <div class="footer">
+    <div class="footer-container">
+        <!-- About Section -->
+        <div class="footer-section about">
+            <h3>Event Management System</h3>
+            <p>Whether you’re planning a wedding, corporate gathering or special celebration, we’re here to handle every detail with precision and creativity. </p>
+            <div class="social-icons">
+            <a href="https://instagram.com/yourpage" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="start.aspx">Home</a></li>
+                <li><a href="services.aspx">Services</a></li>
+                <li><a href="packages.aspx">Packages</a></li>
+                <li><a href="about.aspx">About Us</a></li>
+
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="footer-section contact">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-envelope"></i> emscontacthelp@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 6352340851</p>
+            <p><i class="fas fa-map-marker-alt"></i> Anand, Gujarat, India</p>
+        </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+        <p>© 2024 Event Management System</p>
+    </div>
+</div>
+
+
+</body>
+</html>

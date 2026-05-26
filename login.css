@@ -1,0 +1,149 @@
+﻿body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+   /* background: linear-gradient(135deg, #6a11cb, #2575fc); /* Vibrant gradient background */
+    background-size: cover;
+    height: 100vh;
+    color: #fff;
+}
+
+.login-container {
+    width: 400px;
+    margin: 120px auto;
+    background: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+    border-radius: 15px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+    text-align: center;
+}
+
+.login-container h2 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ddd;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2); /* Transparent input fields */
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-group input[type="Email"]:focus,
+.form-group input[type="password"]:focus {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid #6a11cb; /* Purple border on focus */
+    box-shadow: 0 0 8px #6a11cb; /* Glowing effect */
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Gradient button */
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb); /* Reverse gradient on hover */
+    box-shadow: 0 4px 10px rgba(42, 139, 242, 0.6); /* Glowing button effect */
+}
+
+.footer-links {
+    margin-top: 15px;
+}
+
+.footer-links a {
+    color: #9dc6ff; /* Light blue links */
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-links a:hover {
+    color: #fff; /* White link on hover */
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        width: 90%; /* Responsive for smaller screens */
+    }
+}
+/*new styles*/
+/* Style for the dropdown container */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Dropdown styling */
+.input-dropdown {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Dropdown hover and focus effects */
+.input-dropdown:hover,
+.input-dropdown:focus {
+    border-color: #ffcc00; /* Yellow border on hover */
+    outline: none;
+}
+
+/* Style dropdown arrow */
+.input-dropdown::-ms-expand {
+    display: none;
+}
+
+.input-dropdown {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+}
+
+/* Mobile friendly */
+@media (max-width: 600px) {
+    .input-dropdown {
+        font-size: 14px;
+    }
+}

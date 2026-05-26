@@ -1,0 +1,133 @@
+﻿/* Page Container: Centers the forgot password form between header and footer */
+.page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 150px); /* Adjust height minus header/footer */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Forgot Password Form Container */
+.forgot-password-container {
+    background: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.forgot-password-container h2 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ddd;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2); /* Transparent input fields */
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid #6a11cb; /* Purple border on focus */
+    box-shadow: 0 0 8px #6a11cb; /* Glowing effect */
+}
+
+/* Submit Button Styling */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Gradient button */
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb); /* Reverse gradient on hover */
+    box-shadow: 0 4px 10px rgba(42, 139, 242, 0.6); /* Glowing button effect */
+}
+
+/* Footer Links Styling */
+.footer-links {
+    margin-top: 15px;
+}
+
+.footer-links a {
+    color: #9dc6ff; /* Light blue links */
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-links a:hover {
+    color: #fff; /* White link on hover */
+    text-decoration: underline;
+}
+
+/* Additional Styling for Error Message */
+.message {
+    font-size: 14px;
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.success-message {
+    font-size: 14px;
+    color: green;
+    margin-top: 10px;
+    text-align: center;
+}
+.footer-links {
+    margin-top: 15px;
+}
+
+.footer-links a {
+    color: #9dc6ff; /* Light blue links */
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-links a:hover {
+    color: #fff; /* White link on hover */
+    text-decoration: underline;
+}
